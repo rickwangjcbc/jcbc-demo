@@ -55,7 +55,7 @@ docs/ai-development/workflows/issue-creation.mdを手順書として適用した
 必要なスキル・操作許可を確認し、Issue作成前に内容への同意を待ってください。
 ```
 
-さらに利用環境でユーザー自身が`/skill:interview-to-issue <要件>`を明示起動します。このスキルがない環境では導入・起動方法を人間に確認し、別の処理を同スキルとして代用しません。
+`main` のworktreeで、上記の依頼または `/skill:prepare-issue <要望>` を送ります。対象と採用版の確認後、同じ依頼内で `interview-to-issue` によるインタビューに進みます。追加の手動起動は不要です。スキルが使えない場合は代用せず停止します。最終Issue案全体への同意と、必要な操作承認は引き続き必要です。
 
 ### 設計・開発担当：設計
 
@@ -89,7 +89,7 @@ Issue ＜URL＞について、docs/ai-development/workflows/issue-delivery.mdを
 
 | 工程 | スキル・依存 |
 | --- | --- |
-| Issue作成 | `interview-to-issue`。手動起動、GitHub CLI・認証が必要 |
+| Issue作成 | `interview-to-issue`。起票依頼後に利用。GitHub CLI・認証が必要 |
 | 通常・高リスク設計 | `clarify-spec`、先行する`expert-mode-ja` |
 | 提出前のAIレビュー | [共通補助手順](workflows/double-check-loop.md)。同じ担当の方式では実環境の `double-check` を使用。工程別引き継ぎでは読み取り専用レビュー。各回にユーザーの明示依頼が必要 |
 | commit | `git-commit-ja` |

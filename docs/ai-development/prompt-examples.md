@@ -45,7 +45,7 @@ python3 '/path/to/render.py' issue-specification --issue 42 --docs-commit '<確�
 | 節 | テンプレート名 |
 | --- | --- |
 | 2：共通資料確認 | `session-start` |
-| 3：Issue作成・手動スキル起動 | `issue-creation`、`issue-interview` |
+| 3：Issue作成・自然文での起票依頼 | `issue-creation`、`issue-interview` |
 | 4：設計依頼・設計承認 | `issue-specification`、`design-approval` |
 | 5：開発・PR提出 | `issue-delivery` |
 | 6：PR指摘対応 | `pr-review-response` |
@@ -146,19 +146,19 @@ issue-creation を実行してください。
 
 不明点は一問ずつ確認し、Issueの本文・ラベルを提示してください。
 一覧全体への同意を得るまでIssueを作成しないでください。
-interview-to-issueが未起動なら、私の明示起動を待ってください。
+対象・採用版を確認したら、同じ依頼内でinterview-to-issueを使ってください。
 作成後はSpecの設定を確認し、Issue URLを報告して終了してください。
 設計・開発はまだ開始しないでください。
 ```
 
-### 3.2 ユーザー自身がスキルを起動する
+### 3.2 自然文で起票を依頼する短縮例
 
-`interview-to-issue`は手動起動専用です。AIからの案内に従い、ユーザーが入力します。
+対象・採用版などの必要情報が確認済みであれば、3.1の代わりに次の依頼を使えます。3.1を送信済みなら、追加の起動入力は不要です。
 
 <!-- prompt: issue-interview -->
 
 ```text
-/skill:interview-to-issue 上記の要望について要件を整理し、{{repository}} のIssueを作成したいです。
+上記の要望について、採用版の docs/ai-development/workflows/issue-creation.md に従い、{{repository}} のIssueにしてください。最終案全体への同意までは作成しないでください。
 ```
 
 質問に回答し、最終的なIssue案全体に明示同意します。「今後は全部お任せ」では未確認の判断を一括承認できません。
@@ -385,7 +385,7 @@ worktree：{{worktree_path}}
 | 開発・PR提出 | `docs/ai-development/workflows/issue-delivery.md` |
 | 指摘修正・マージ準備・マージ後確認 | `docs/ai-development/workflows/pr-review-response.md` |
 
-他の工程も同じように手順書のパスを指定し、各工程の入力を渡してください。手順書方式でも`interview-to-issue`のユーザー明示起動など、スキル固有の条件は変わりません。
+他の工程も同じように手順書のパスを指定し、各工程の入力を渡してください。起票の明示依頼後は同じ依頼内で `interview-to-issue` を利用します。各スキル固有の条件と、起票前の最終案への同意・操作承認は維持します。
 
 ## 10. 失敗・中断後に再開する
 
