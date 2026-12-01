@@ -28,7 +28,7 @@
 
 ```text
 【業務・要件担当／mainのworktree】顧客と要件確認 → 要件・対象を示してIssue作成Workflowを依頼
-  ＋ ユーザー自身がinterview-to-issueを明示起動
+  ＋ 対象・採用版を確認後、同じ依頼内でinterview-to-issueを利用
     ↓ 要件確認・Issue一覧全体への同意・Issue作成
   Spec（設計待ち）
     ↓ Issue URL・顧客確認済み内容・業務上の確認窓口を引き渡す
@@ -91,17 +91,13 @@ MergeReady後のhead更新等 → 条件を再評価してReviewへ
 
 ### 5.1 issue-creation：要件確認からIssue作成
 
-- **入力**：対象リポジトリの `main` のworktree、要件、実行依頼、ユーザー自身によるスキルの明示起動。
+- **入力**：対象リポジトリの `main` のworktree、要件、起票の明示依頼。
 - **操作**：`interview-to-issue` の定義を確認し、一問ずつ目的、要件、検証可能な完了条件、対象外、依存関係を整理。Issue一覧全体への明示同意後に作成します。
 - **出力**：Issue URL、合意仕様、再取得した本文・ラベル、未解決事項、次工程。
 - **正常終了**：Issueが存在し、工程ラベルが `Spec` だけであることを確認して報告。設計は自動開始しません。
 - **範囲外**：設計、実装、worktree作成、commit・push・PR作成、ラベル定義の新設。
 
-`interview-to-issue` は手動ロード専用です。Workflowの依頼だけでは起動しません。ユーザーが次の形式で明示起動します。
-
-```text
-/skill:interview-to-issue <要件>
-```
+起票の明示依頼を受け、対象・`main` のworktree・採用版を照合した後、同じ依頼内で `interview-to-issue` を利用します。準備や要件整理だけの依頼では開始せず、起票前には最終Issue案全体への明示同意と必要な操作承認を得ます。
 
 取得した既存ラベルに `Spec` があれば初期工程として提案し、一覧への同意に含めます。存在しなければスキル内で作りません。ラベルなし作成にユーザーが同意した場合だけ、その契約内でIssueを作成できますが、作成後は「Spec設定未完了」で停止します。状態未設定のまま設計開始可能とは扱いません。ローカルMarkdownだけの成果物もGitHub Issue作成完了ではありません。
 
@@ -217,11 +213,7 @@ rickwangjcbc/jcbc-demoについて、issue-creationを実行してください�
 Issue一覧への同意前に作成せず、必要な承認を確認してください。
 ```
 
-この依頼だけではスキルは起動しません。ユーザー自身が別途起動します。
-
-```text
-/skill:interview-to-issue rickwangjcbc/jcbc-demoで<具体的な要件>を実現したい。対象外は<対象外>です。
-```
+対象・採用版を確認できたら、追加の手動起動なしで同じ依頼内のインタビューに進みます。
 
 ### 設計する
 
@@ -397,7 +389,7 @@ AIは区分と理由を提案しますが、人間が承認します。軽微で
 
 | 工程 | 明示利用するスキル／共通補助手順 |
 | --- | --- |
-| Issue作成 | `interview-to-issue`（ユーザー明示起動） |
+| Issue作成 | `interview-to-issue`（起票の明示依頼後に利用） |
 | 通常・高リスク設計 | `clarify-spec`、その先行スキル`expert-mode-ja` |
 | 軽微設計 | 人間承認付きIssue内簡易設計。`clarify-spec`非起動経路 |
 | 開発・PR提出 | [共通補助手順 `double-check-loop`](workflows/double-check-loop.md)、`git-commit-ja`、[開発・PR提出手順](workflows/issue-delivery.md) 第6節 |
